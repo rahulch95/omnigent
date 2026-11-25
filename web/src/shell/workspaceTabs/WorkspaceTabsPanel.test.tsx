@@ -23,6 +23,7 @@ import type * as SessionsApiModule from "@/lib/sessionsApi";
 import type { PullRequest, PullRequestAssociation } from "@/hooks/usePullRequests";
 import type * as PanesViewGateModule from "../panesViewGate";
 import { resetPaneSplitsCache, updatePaneSplit } from "../paneSplitStore";
+import { useFileFinderStore } from "@/store/fileFinder";
 import type { TerminalGroup } from "@/lib/terminalGroups";
 
 import { resetTerminalGroupsCache, updateTerminalGroups } from "../terminalGroupsStore";
@@ -407,6 +408,23 @@ describe("the gutter beside floating panes", () => {
     floatingPanes.on = floating;
     renderPanels([{ conversationId: "conv_a", open: true, ...overrides }]);
     expect(gutter()).toBeNull();
+  });
+});
+
+describe("the New tab's Search text", () => {
+  afterEach(() => {
+    useFileFinderStore.setState({ availableSessionId: null, textSearchAvailable: false });
+  });
+
+  it("shows only where the session's files can be searched for text, not just found", async () => {
+    useFileFinderStore.setState({ availableSessionId: "s-files", textSearchAvailable: false });
+    renderPanels([{ conversationId: "s-files" }]);
+    act(() => void openWorkspaceNewTab("s-files"));
+    await screen.findByTestId("workspace-new-tab-page");
+    expect(screen.queryByRole("option", { name: /^Search text/ })).toBeNull();
+
+    act(() => useFileFinderStore.setState({ textSearchAvailable: true }));
+    expect(await screen.findByRole("option", { name: /^Search text/ })).toBeInTheDocument();
   });
 });
 
