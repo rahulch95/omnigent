@@ -40,6 +40,8 @@ Filename search remains in Files.
   **New tab → Search text** to search in a tab of its own, and move between tabs
   from the strip or tab search. The Workspace panel's **Cmd+Shift+F** isn't
   bound while the tabs show.
+- Tabs sidebar's Files tab: with a text file open, choose **File actions (⋯) →
+  Search Text in Workspace…**, shown while the session can search.
 
 ## Driving it with the repro environment
 
